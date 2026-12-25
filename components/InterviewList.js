@@ -1,43 +1,62 @@
 "use client";
 
-import { db } from "@/utils/db";
-import { MockInterview } from "@/utils/schema";
-import { useUser } from "@clerk/nextjs";
-import { desc, eq } from "drizzle-orm";
 import { useEffect, useState } from "react";
+import { Inbox } from "lucide-react";
+import { listInterviews } from "@/app/actions/interviews";
+import { useAuth } from "@/components/AuthProvider";
 import InterviewItem from "./InterviewItem";
 
 function InterviewList() {
-  const { user } = useUser();
-  const [interviewList, setInterviewList] = useState([]);
+  const { user } = useAuth();
+  const [interviewList, setInterviewList] = useState(null);
 
   useEffect(() => {
-    user && getInterViewList();
+    if (!user) return;
+    listInterviews()
+      .then(setInterviewList)
+      .catch((err) => {
+        console.error(err);
+        setInterviewList([]);
+      });
   }, [user]);
 
-  const userEmail = user?.primaryEmailAddress?.emailAddress;
-  console.log(userEmail);
-
-  async function getInterViewList() {
-    const response = await db
-      .select()
-      .from(MockInterview)
-      .where(eq(MockInterview.createdBy, userEmail))
-      .orderBy(desc(MockInterview.id));
-    console.log(response);
-    setInterviewList(response);
-  }
-
   return (
-    <div>
-      <h2 className="text-2xl font-medium">Previous Interview Lists:</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 my-5">
-        {interviewList &&
-          interviewList.map((interview) => (
-            <InterviewItem key={interview.mockId} interview={interview} />
-          ))}
+    <section className="mt-14">
+      <div className="flex items-end justify-between gap-4">
+        <h2 className="font-display text-xl font-semibold sm:text-2xl">Previous interviews</h2>
+        {interviewList?.length > 0 && (
+          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            {interviewList.length} total
+          </span>
+        )}
       </div>
-    </div>
+
+      <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {interviewList === null &&
+          Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="glass h-[188px] animate-pulse p-5">
+              <div className="h-5 w-2/3 rounded-full bg-foreground/10" />
+              <div className="mt-4 h-3 w-full rounded-full bg-foreground/5" />
+              <div className="mt-2 h-3 w-4/5 rounded-full bg-foreground/5" />
+              <div className="mt-10 h-9 w-full rounded-full bg-foreground/5" />
+            </div>
+          ))}
+
+        {interviewList?.map((interview, i) => (
+          <div key={interview.mockId} className="animate-fade-up" style={{ animationDelay: `${Math.min(i, 8) * 70}ms` }}>
+            <InterviewItem interview={interview} />
+          </div>
+        ))}
+      </div>
+
+      {interviewList?.length === 0 && (
+        <div className="glass mt-5 flex flex-col items-center px-6 py-12 text-center">
+          <Inbox className="size-10 text-muted-foreground" />
+          <p className="mt-4 font-medium">No interviews yet</p>
+          <p className="mt-1 text-sm text-muted-foreground">Create your first one above to get started.</p>
+        </div>
+      )}
+    </section>
   );
 }
 

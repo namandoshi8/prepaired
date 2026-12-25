@@ -1,9 +1,10 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { ClerkProvider } from "@clerk/nextjs";
-import NavBar from "@/components/NavBar";
+import { AuthProvider } from "@/components/AuthProvider";
+import { getCurrentUser } from "@/utils/auth";
 import { Toaster } from "@/components/ui/sonner";
-import Footer from "@/components/Footer";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { paletteScript } from "@/components/PaletteSwitcher";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,44 +16,45 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const display = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+});
+
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f4ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#f7f4ee" },
+  ],
+};
+
 export const metadata = {
   title: "prepAIred",
   description: "AI assisted Mock Interview",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const user = await getCurrentUser();
   return (
-    <ClerkProvider>
-      <html lang="en">
+    <AuthProvider user={user}>
+      <html lang="en" suppressHydrationWarning>
         <head>
-          <link
-            rel="apple-touch-icon"
-            sizes="180x180"
-            href="/apple-touch-icon.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="32x32"
-            href="/favicon-32x32.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="16x16"
-            href="/favicon-16x16.png"
-          />
-          <link rel="manifest" href="/site.webmanifest"></link>
+          <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
+          <link rel="icon" href="/brand/favicon.ico" sizes="48x48" />
+          <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+          <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
+          <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+          <link rel="manifest" href="/site.webmanifest" />
         </head>
         <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+          className={`${geistSans.variable} ${geistMono.variable} ${display.variable} flex min-h-dvh flex-col antialiased`}
         >
-          <NavBar />
-          <Toaster />
-          {children}
-          <Footer />
+          <ThemeProvider>
+            <Toaster />
+            {children}
+          </ThemeProvider>
         </body>
       </html>
-    </ClerkProvider>
+    </AuthProvider>
   );
 }
