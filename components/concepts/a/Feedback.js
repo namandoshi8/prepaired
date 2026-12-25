@@ -44,8 +44,8 @@ export default function Feedback({ base }) {
             <Ring value={average} />
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#5cc8f0]">Call summary · {interview?.jobPosition}</p>
-              <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Great call. Here's your debrief.</h1>
-              <p className="mt-2 text-white/60">You answered {answers.length} {answers.length === 1 ? "question" : "questions"}. Open each one for the interviewer's notes and an ideal answer.</p>
+              <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Great call. Here&apos;s your debrief.</h1>
+              <p className="mt-2 text-white/60">You answered {answers.length} {answers.length === 1 ? "question" : "questions"}. Open each one for the interviewer&apos;s notes and an ideal answer.</p>
             </div>
           </Panel>
 

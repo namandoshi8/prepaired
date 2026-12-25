@@ -124,7 +124,7 @@ export default function CallPermissionDialog({ theme = SITE_THEME, onReady, onCl
           <div role="alert" className={cn("mt-5 flex items-start gap-3 p-4 text-sm", t.warn)}>
             <AlertTriangle className={cn("mt-0.5 size-5 shrink-0", t.warnIcon)} />
             <div>
-              <p className="font-semibold">Voice answers won't work in this browser</p>
+              <p className="font-semibold">Voice answers won&apos;t work in this browser</p>
               <p className="mt-1">{unsupportedMessage(support)}</p>
             </div>
           </div>
@@ -136,7 +136,7 @@ export default function CallPermissionDialog({ theme = SITE_THEME, onReady, onCl
         </ol>
 
         {mic === "unsupported" && (
-          <p className={cn("mt-4 text-sm", t.bad)}>This browser can't use a microphone here. Open the site over HTTPS in Chrome or Edge.</p>
+          <p className={cn("mt-4 text-sm", t.bad)}>This browser can&apos;t use a microphone here. Open the site over HTTPS in Chrome or Edge.</p>
         )}
         {mic === "missing" && <p className={cn("mt-4 text-sm", t.bad)}>No microphone was found. Connect one and reload the page.</p>}
         {blocked && (
@@ -162,7 +162,7 @@ export default function CallPermissionDialog({ theme = SITE_THEME, onReady, onCl
             ))}
           </ul>
           <p className={cn("mt-3 text-xs", t.muted)}>
-            Live transcription uses your browser's built-in speech recognition. In Chrome, Google processes the audio to turn it into text.
+            Live transcription uses your browser&apos;s built-in speech recognition. In Chrome, Google processes the audio to turn it into text.
           </p>
         </div>
 

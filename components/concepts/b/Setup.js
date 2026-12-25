@@ -32,7 +32,7 @@ export default function Setup({ base }) {
         <section className="animate-fade-up">
           <Kicker>Before you begin</Kicker>
           <h1 className={`${serif.className} mt-4 text-5xl leading-[1.02] sm:text-6xl`}>
-            {loading ? "…" : interview ? <>Today you're interviewing for <span className="italic text-[#2b8fc4]">{interview.jobPosition}.</span></> : "We couldn't find this interview."}
+            {loading ? "…" : interview ? <>Today you&apos;re interviewing for <span className="italic text-[#2b8fc4]">{interview.jobPosition}.</span></> : "We couldn't find this interview."}
           </h1>
           {interview && (
             <p className="mt-6 max-w-lg leading-relaxed text-[#5b6270]">
@@ -53,7 +53,7 @@ export default function Setup({ base }) {
               {unsupportedMessage(support)}
             </p>
           )}
-          <p className={`${serif.className} mt-8 text-xl italic text-[#5b6270]`}>We never store your video. It's only shown to you.</p>
+          <p className={`${serif.className} mt-8 text-xl italic text-[#5b6270]`}>We never store your video. It&apos;s only shown to you.</p>
         </section>
 
         <section className="animate-fade-up [animation-delay:150ms]">

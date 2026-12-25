@@ -52,7 +52,7 @@ export default function Auth({ base, mode }) {
           <Orb />
           <p className="mt-6 flex items-center gap-2 text-white/70">prepAIred Interviewer <Bars /></p>
           <p className="mt-3 max-w-sm font-display text-3xl font-bold leading-tight">
-            “Hi! I'll be your interviewer today. Sign in whenever you're ready.”
+            “Hi! I&apos;ll be your interviewer today. Sign in whenever you&apos;re ready.”
           </p>
         </div>
         <div className="mx-auto w-full max-w-md animate-fade-up [animation-delay:120ms]">

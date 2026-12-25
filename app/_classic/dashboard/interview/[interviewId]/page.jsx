@@ -43,7 +43,7 @@ function Interview() {
       <header className="animate-fade-up text-center">
         <span className="eyebrow">Pre-flight check</span>
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          Let's get <span className="text-gradient">started</span>
+          Let&apos;s get <span className="text-gradient">started</span>
         </h1>
       </header>
 

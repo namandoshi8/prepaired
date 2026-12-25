@@ -69,7 +69,7 @@ export default function Live({ base }) {
           {rec.lastResult && (
             <div className="mt-6 animate-in fade-in slide-in-from-bottom-2 border-l-2 border-[#e8694a] pl-5">
               <div className="flex items-center gap-3">
-                <p className={`${serif.className} text-2xl italic text-[#e8694a]`}>Coach's note</p>
+                <p className={`${serif.className} text-2xl italic text-[#e8694a]`}>Coach&apos;s note</p>
                 <Grade value={rec.lastResult.rating} />
               </div>
               <p className="mt-2 text-lg leading-relaxed">{rec.lastResult.feedback}</p>

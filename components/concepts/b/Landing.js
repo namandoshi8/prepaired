@@ -77,7 +77,7 @@ function ReportCard() {
         </ul>
 
         <div className="mt-6 rounded-sm bg-[#2b8fc4]/[0.08] p-4 text-sm leading-relaxed text-[#14171c]/80">
-          <span className="font-semibold text-[#14171c]">Coach's note: </span>
+          <span className="font-semibold text-[#14171c]">Coach&apos;s note: </span>
           Clear, confident storytelling. On Q3, open with the outcome before the process.
         </div>
       </div>
@@ -116,7 +116,7 @@ export default function Landing({ base }) {
           </h1>
           <p className="mt-8 max-w-md text-lg leading-relaxed text-[#5b6270]">
             Rehearse out loud with an AI interviewer that knows the role. Then read your debrief: honest ratings, a
-            coach's notes and the answer that would have landed.
+            coach&apos;s notes and the answer that would have landed.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <Link
@@ -138,8 +138,8 @@ export default function Landing({ base }) {
       <section className="relative border-y border-[#14171c]/10 bg-[#14171c] px-5 py-16 text-center text-[#f7f4ee]">
         <Reveal>
           <p className={`${serif.className} mx-auto max-w-3xl text-3xl leading-snug sm:text-4xl`}>
-            “The best interview answers aren't memorised.{" "}
-            <span className="italic text-[#ffe27a]">They're rehearsed.”</span>
+            “The best interview answers aren&apos;t memorised.{" "}
+            <span className="italic text-[#ffe27a]">They&apos;re rehearsed.”</span>
           </p>
         </Reveal>
       </section>

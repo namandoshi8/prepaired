@@ -19,7 +19,7 @@ export default function Feedback({ base }) {
       ) : answers.length === 0 ? (
         <section className="py-20 text-center">
           <p className={`${serif.className} text-5xl`}>Nothing to <span className="italic">debrief</span> yet.</p>
-          <p className="mt-4 text-[#5b6270]">Save at least one answer during the interview to get your coach's notes.</p>
+          <p className="mt-4 text-[#5b6270]">Save at least one answer during the interview to get your coach&apos;s notes.</p>
           <InkButton as={Link} href={`${base}/dashboard/interview/${interviewId}/start`} className="mt-8">Return to the rehearsal <ArrowUpRight /></InkButton>
         </section>
       ) : (
@@ -32,7 +32,7 @@ export default function Feedback({ base }) {
                 <Highlight>{verdict}</Highlight>
               </h1>
               <p className="mt-5 max-w-lg text-lg text-[#5b6270]">
-                You answered {answers.length} {answers.length === 1 ? "question" : "questions"}. Below: your words, your coach's notes, and the answer that would have landed.
+                You answered {answers.length} {answers.length === 1 ? "question" : "questions"}. Below: your words, your coach&apos;s notes, and the answer that would have landed.
               </p>
             </div>
             <div className="text-right">
@@ -57,7 +57,7 @@ export default function Feedback({ base }) {
                       <p className="mt-3 leading-relaxed text-[#14171c]/80">{a.userAnswer || <span className="italic text-[#5b6270]">No answer recorded</span>}</p>
                     </div>
                     <div className="border-l-2 border-[#e8694a] pl-5">
-                      <p className={`${serif.className} text-xl italic text-[#e8694a]`}>Coach's note</p>
+                      <p className={`${serif.className} text-xl italic text-[#e8694a]`}>Coach&apos;s note</p>
                       <p className="mt-2 leading-relaxed">{a.feedback}</p>
                     </div>
                     <Paper className="p-5">

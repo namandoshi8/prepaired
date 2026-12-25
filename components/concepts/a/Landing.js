@@ -244,14 +244,14 @@ export default function Landing({ base }) {
               <div className="rounded-2xl bg-white/[0.04] p-4">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">Your answer</p>
                 <p className="mt-1.5 text-white/80">
-                  “I'd profile it first with the React DevTools profiler, then memoize the expensive list and lazy-load the
+                  “I&apos;d profile it first with the React DevTools profiler, then memoize the expensive list and lazy-load the
                   charts below the fold…”
                 </p>
               </div>
               <div className="rounded-2xl bg-[#5cc8f0]/[0.08] p-4">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5cc8f0]">Feedback</p>
                 <p className="mt-1.5 text-white/80">
-                  Strong, measured approach. Mention how you'd confirm the improvement, e.g. a before/after metric, to make it a 5.
+                  Strong, measured approach. Mention how you&apos;d confirm the improvement, e.g. a before/after metric, to make it a 5.
                 </p>
               </div>
             </div>

@@ -102,7 +102,7 @@ export default function Live({ base }) {
               </p>
               {rec.lastResult && (
                 <div className="mt-3 animate-in fade-in slide-in-from-bottom-2 rounded-2xl bg-[#5cc8f0]/[0.08] p-3 text-sm">
-                  <div className="flex items-center justify-between"><span className="text-xs text-[#5cc8f0]">Interviewer's note</span><Score value={rec.lastResult.rating} /></div>
+                  <div className="flex items-center justify-between"><span className="text-xs text-[#5cc8f0]">Interviewer&apos;s note</span><Score value={rec.lastResult.rating} /></div>
                   <p className="mt-1.5 text-white/75">{rec.lastResult.feedback}</p>
                 </div>
               )}

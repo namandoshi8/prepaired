@@ -20,7 +20,7 @@ function NewCallPanel({ base, onClose }) {
           <Orb size="sm" speaking={loading} />
           <div>
             <h2 className="font-display text-xl font-bold">Brief your interviewer</h2>
-            <p className="text-sm text-white/50">They'll prepare 5 questions for this role.</p>
+            <p className="text-sm text-white/50">They&apos;ll prepare 5 questions for this role.</p>
           </div>
         </div>
         <form onSubmit={submit} className="mt-6 flex flex-col gap-4">
@@ -58,7 +58,7 @@ export default function Dashboard({ base }) {
         <Orb size="md" />
         <div className="flex-1">
           <h2 className="font-display text-2xl font-bold">Start a new mock interview</h2>
-          <p className="mt-2 text-white/60">Tell the interviewer about the role and they'll prepare five questions for you.</p>
+          <p className="mt-2 text-white/60">Tell the interviewer about the role and they&apos;ll prepare five questions for you.</p>
         </div>
         <PrimaryButton onClick={() => setOpen(true)} className="w-full sm:w-auto">
           <PhoneCall /> New call

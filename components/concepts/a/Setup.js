@@ -87,7 +87,7 @@ export default function Setup({ base }) {
             )}
             <p className="mt-3 text-xs text-white/40">Not supported: {UNSUPPORTED_BROWSERS}.</p>
             <p className="mt-5 flex items-start gap-2 rounded-2xl bg-[#3ddc97]/[0.08] p-3 text-xs text-white/70">
-              <ShieldCheck className="size-4 shrink-0 text-[#3ddc97]" /> We never store your video. It's only shown to you.
+              <ShieldCheck className="size-4 shrink-0 text-[#3ddc97]" /> We never store your video. It&apos;s only shown to you.
             </p>
           </Panel>
           <PrimaryButton as={Link} href={`${base}/dashboard/interview/${interviewId}/start`} className="py-4 text-base">

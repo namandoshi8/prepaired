@@ -130,7 +130,7 @@ export default function Home() {
             className="mx-auto mt-6 max-w-xl animate-fade-up text-base text-muted-foreground sm:text-lg lg:mx-0"
             style={{ animationDelay: "200ms" }}
           >
-            Practice with an AI interviewer that knows the job you're applying for. Answer out loud,
+            Practice with an AI interviewer that knows the job you&apos;re applying for. Answer out loud,
             get rated instantly, and see exactly how to improve.
           </p>
           <div

@@ -10,7 +10,7 @@ const matches = (path, prefixes) =>
 // Design concepts live at /concepts/<a|b|c>/... with their own sign-in and dashboard.
 const CONCEPT = /^\/concepts\/([abc])(\/.*)?$/;
 
-export default async function middleware(req) {
+export default async function proxy(req) {
   const { pathname, search } = req.nextUrl;
   const session = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
 

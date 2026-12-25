@@ -142,7 +142,7 @@ export default function Landing({ base }) {
             {">"} mission: get the offer
           </p>
           <h1 className="mt-5 font-display text-4xl font-bold uppercase leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Simulate the interview <span style={{ color: C.line, textShadow: `0 0 30px ${C.line}88` }}>before it's real.</span>
+            Simulate the interview <span style={{ color: C.line, textShadow: `0 0 30px ${C.line}88` }}>before it&apos;s real.</span>
           </h1>
           <p className="mt-6 max-w-lg text-sm leading-relaxed sm:text-base" style={{ color: "#8aa3ab" }}>
             Feed in the job. prepAIred generates the questions, runs a live voice interview and returns a full debrief:
